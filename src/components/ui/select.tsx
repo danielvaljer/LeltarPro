@@ -63,7 +63,9 @@ function SelectContent({
   sideOffset = 4,
   align = "center",
   alignOffset = 0,
-  alignItemWithTrigger = true,
+  // false: sima dropdown a trigger alatt. A true (trigger-igazítás) görgethető
+  // dialóguson belül telefonon elcsúszik/„ugrik" — ezért kapcsoljuk ki.
+  alignItemWithTrigger = false,
   ...props
 }: SelectPrimitive.Popup.Props &
   Pick<
