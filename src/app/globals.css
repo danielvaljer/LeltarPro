@@ -1,1 +1,153 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: var(--font-sans);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Bézs / meleg földszín téma — népviselethez illő, kényelmes paletta */
+:root {
+    --background: oklch(0.967 0.013 83);
+    --foreground: oklch(0.27 0.02 55);
+    --card: oklch(0.992 0.006 86);
+    --card-foreground: oklch(0.27 0.02 55);
+    --popover: oklch(0.992 0.006 86);
+    --popover-foreground: oklch(0.27 0.02 55);
+    --primary: oklch(0.52 0.13 37);
+    --primary-foreground: oklch(0.985 0.01 85);
+    --secondary: oklch(0.92 0.022 80);
+    --secondary-foreground: oklch(0.32 0.03 50);
+    --muted: oklch(0.935 0.016 82);
+    --muted-foreground: oklch(0.52 0.022 60);
+    --accent: oklch(0.90 0.035 73);
+    --accent-foreground: oklch(0.32 0.03 50);
+    --destructive: oklch(0.55 0.20 27);
+    --border: oklch(0.885 0.018 78);
+    --input: oklch(0.885 0.018 78);
+    --ring: oklch(0.62 0.10 40);
+    --chart-1: oklch(0.62 0.13 40);
+    --chart-2: oklch(0.6 0.10 75);
+    --chart-3: oklch(0.55 0.09 145);
+    --chart-4: oklch(0.6 0.10 230);
+    --chart-5: oklch(0.55 0.12 300);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.95 0.015 83);
+    --sidebar-foreground: oklch(0.27 0.02 55);
+    --sidebar-primary: oklch(0.52 0.13 37);
+    --sidebar-primary-foreground: oklch(0.985 0.01 85);
+    --sidebar-accent: oklch(0.90 0.035 73);
+    --sidebar-accent-foreground: oklch(0.32 0.03 50);
+    --sidebar-border: oklch(0.885 0.018 78);
+    --sidebar-ring: oklch(0.62 0.10 40);
+}
+
+.dark {
+    --background: oklch(0.21 0.012 56);
+    --foreground: oklch(0.94 0.008 83);
+    --card: oklch(0.25 0.014 56);
+    --card-foreground: oklch(0.94 0.008 83);
+    --popover: oklch(0.25 0.014 56);
+    --popover-foreground: oklch(0.94 0.008 83);
+    --primary: oklch(0.66 0.13 42);
+    --primary-foreground: oklch(0.22 0.02 50);
+    --secondary: oklch(0.31 0.02 54);
+    --secondary-foreground: oklch(0.94 0.008 83);
+    --muted: oklch(0.31 0.018 54);
+    --muted-foreground: oklch(0.72 0.022 75);
+    --accent: oklch(0.35 0.026 56);
+    --accent-foreground: oklch(0.94 0.008 83);
+    --destructive: oklch(0.70 0.19 22);
+    --border: oklch(1 0 0 / 12%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.66 0.13 42);
+    --chart-1: oklch(0.66 0.13 42);
+    --chart-2: oklch(0.7 0.10 75);
+    --chart-3: oklch(0.65 0.09 145);
+    --chart-4: oklch(0.7 0.10 230);
+    --chart-5: oklch(0.68 0.12 300);
+    --sidebar: oklch(0.25 0.014 56);
+    --sidebar-foreground: oklch(0.94 0.008 83);
+    --sidebar-primary: oklch(0.66 0.13 42);
+    --sidebar-primary-foreground: oklch(0.22 0.02 50);
+    --sidebar-accent: oklch(0.35 0.026 56);
+    --sidebar-accent-foreground: oklch(0.94 0.008 83);
+    --sidebar-border: oklch(1 0 0 / 12%);
+    --sidebar-ring: oklch(0.66 0.13 42);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    /* A select legördülő panel (és más OS-rajzolt vezérlők) kövessék a témát:
+       sötét módban sötét panel + világos szöveg, világosban fordítva. */
+    color-scheme: light;
+    }
+  html.dark {
+    color-scheme: dark;
+    }
+  /* Témaváltás: View Transitions API — az egész oldalról pillanatkép készül, és
+     az úszik át EGYSZERRE (háttér + szöveg együtt), így nincs szöveg-villogás.
+     FONTOS: a ThemeProvider `disableTransitionOnChange`-e váltáskor minden
+     elem-szintű CSS-átmenetet (pl. a gombok `transition-all`-ja) kikapcsol,
+     különben azok a pillanatképen BELÜL is animálnának → dupla átmenet,
+     villogó „Módosít" felirat. Ez a kettő EGYÜTT működik — egyiket se vedd ki,
+     és ne adj globális `* { transition }` szabályt. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.35s;
+    animation-timing-function: ease;
+    }
+  /* A Tailwind v4 preflight a gombokra default kurzort ad — visszaállítjuk a mutatót */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+    }
+}

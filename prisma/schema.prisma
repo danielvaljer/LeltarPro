@@ -1,0 +1,145 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  password      String // A jelszó hashelve lesz tárolva
+  role          Role      @default(GUEST)
+  // null = az e-mail cím még nincs megerősítve; bejelentkezni csak megerősítés után lehet.
+  // (A funkció bevezetése előtt létező fiókokat egyszer meg kell jelölni megerősítettként.)
+  emailVerified DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+enum Role {
+  ADMIN
+  GUEST
+}
+
+// Egyszer használatos tokenek e-mail megerősítéshez és jelszó-visszaállításhoz.
+// A tokennek CSAK a SHA-256 hashét tároljuk, a nyers token az e-mailes linkbe kerül.
+model AuthToken {
+  id        String    @id @default(cuid())
+  email     String // melyik fiókhoz tartozik
+  tokenHash String    @unique // a nyers token SHA-256 hashe
+  type      TokenType
+  expires   DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([email])
+}
+
+enum TokenType {
+  EMAIL_VERIFY
+  PASSWORD_RESET
+}
+
+model Tajegyseg {
+  id        String   @id @default(cuid())
+  nev       String   @unique // pl. Kalocsai, Matyó
+  leiras    String?
+  ruhak     Ruha[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Tipus {
+  id        String   @id @default(cuid())
+  nev       String   @unique // pl. Párta, Pruszlik, Bőgatya
+  leiras    String?
+  ruhak     Ruha[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Ruha {
+  id          String   @id @default(cuid())
+  nev         String?  // pl. Piros kalocsai pruszlik (opcionális)
+  azonosito   String   @unique // Egyedi azonosító, vonalkódhoz/QR kódhoz
+  allapot     String?  // pl. Új, Használt, Sérült (opcionális)
+  statusz     Statusz  @default(RAKTARON)
+  kepUrl      String?  // Feltöltött kép URL-je (Supabase/S3)
+  megjegyzes  String?
+  
+  tajegyseg   Tajegyseg @relation(fields: [tajegysegId], references: [id])
+  tajegysegId String
+  
+  tipus       Tipus    @relation(fields: [tipusId], references: [id])
+  tipusId     String
+
+  kolcsonzesek Kolcsonzes[]
+  kepek        Kep[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Kep {
+  id        String   @id @default(cuid())
+  url       String   // Nyilvános URL a Supabase Storage-ban
+  utvonal   String   // A fájl elérési útja a bucketben (törléshez)
+  ruha      Ruha     @relation(fields: [ruhaId], references: [id], onDelete: Cascade)
+  ruhaId    String
+  createdAt DateTime @default(now())
+
+  @@index([ruhaId])
+}
+
+enum Statusz {
+  RAKTARON
+  KIADVA
+  SELEJTEZVE
+}
+
+model Szemely {
+  id           String       @id @default(cuid())
+  nev          String
+  megjegyzes   String?
+  kolcsonzesek Kolcsonzes[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([nev])
+}
+
+model Kolcsonzes {
+  id          String    @id @default(cuid())
+  ruha        Ruha      @relation(fields: [ruhaId], references: [id])
+  ruhaId      String
+  szemely     Szemely   @relation(fields: [szemelyId], references: [id])
+  szemelyId   String
+  kiadasIdeje DateTime  @default(now())
+  visszavetel DateTime?
+  megjegyzes  String?
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([ruhaId])
+  @@index([szemelyId])
+}
+
+model Naplo {
+  id          String   @id @default(cuid())
+  felhasznalo String   // Ki hajtotta végre a műveletet (email vagy név)
+  muvelet     String   // LÉTREHOZÁS, MÓDOSÍTÁS, TÖRLÉS, KIKÖLCSÖNZÉS
+  celpont     String   // Min hajtódott végre (pl. Ruha azonosító vagy név)
+  reszletek   String?  // Szöveges leírás a változásról
+  createdAt   DateTime @default(now())
+}
